@@ -30,7 +30,7 @@
     p{margin:0}
 
     .site-header{
-      display:flex;align-items:center;position:fixed;top:0;left:0;right:0;z-index:3;
+      display:flex;align-items:center;position:relative;
       height:125px;padding:25px 4% 0;background:transparent;
     }
     nav{float:left;max-width:100%;width:30%;text-align:left;padding-left:0;padding-right:0}
@@ -60,7 +60,13 @@
     }
 
     .logo-wrap{flex:1;max-width:100%;margin:0 auto;width:40.5%;text-align:center}
-    .logo{display:inline-block;width:48px;height:48px;border-radius:50%;background:#fff;color:#000;font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;line-height:48px;text-align:center;text-transform:uppercase;vertical-align:top}
+    .logo{display:inline-block;width:48px;height:48px;border-radius:50%;vertical-align:top;perspective:600px}
+    .logo .flip-inner{position:relative;width:48px;height:48px;transition:transform 0.6s ease;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+    .logo .flip-inner.flip{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+    .logo .front,.logo .back{position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+    .logo .back{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+    .logo .front{background:#fff;color:#000;font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:700}
+    .logo .back img{width:48px;height:48px;display:block;border-radius:50%}
     .pf-nav-social{text-align:right;width:29.5%;display:flex;align-items:center;justify-content:flex-end;gap:0}
     .pf-nav-social li{display:inline-block;padding:0 0 0 12px}
     .pf-nav-social a svg{fill:#fff;height:24px;width:24px;vertical-align:middle}
@@ -72,25 +78,34 @@
     .hamburger-click-area{display:none}
 
     /* About page */
-    .about-wrap{padding:160px 4% 60px;max-width:800px;margin:0 auto}
+    .about-wrap{padding:40px 4% 60px;max-width:800px;margin:0 auto}
     .about-back{display:inline-block;margin-bottom:30px;font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:13px;text-transform:uppercase;color:#fff;opacity:0.7}
     .about-back:hover{opacity:1}
     .about-header{display:flex;gap:40px;align-items:flex-start;margin-bottom:40px;flex-wrap:wrap}
     .about-avatar{width:150px;height:150px;border-radius:50%;background:#222;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:60px;color:#555;overflow:hidden}
     .about-avatar img{width:100%;height:100%;object-fit:cover}
     .about-intro{flex:1;min-width:250px}
-    .about-name{font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;font-size:36px;font-weight:700;margin-bottom:8px}
+    .about-name{font-family:'Syne',sans-serif;font-size:36px;font-weight:700;margin-bottom:8px}
     .about-role{font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:13px;text-transform:uppercase;color:#888;margin-bottom:15px;letter-spacing:2px}
-    .about-bio{font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;font-size:16px;line-height:1.8;color:#ccc;margin-bottom:25px}
+    .about-bio{font-family:'Montserrat',sans-serif;font-size:16px;line-height:1.8;color:#ccc;margin-bottom:25px}
     .about-bio p{margin-bottom:16px}
-    .about-section-title{font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:13px;text-transform:uppercase;color:#fff;margin-bottom:15px;letter-spacing:2px;border-bottom:1px solid #333;padding-bottom:8px}
+    .about-section-title{font-family:'Syne',sans-serif;font-size:13px;text-transform:uppercase;color:#fff;margin-bottom:15px;letter-spacing:2px;border-bottom:1px solid #333;padding-bottom:8px}
     .about-skills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:35px}
     .about-skills span{padding:6px 16px;border:1px solid #444;font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:12px;text-transform:uppercase;color:#ccc}
     .about-skills span:hover{border-color:#fff;color:#fff}
     .about-contact{list-style:none;padding:0}
-    .about-contact li{margin-bottom:10px;font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;font-size:15px;color:#ccc}
+    .about-contact li{margin-bottom:10px;font-family:'Montserrat',sans-serif;font-size:15px;color:#ccc}
     .about-contact li a{color:#fff;border-bottom:1px solid #444}
     .about-contact li a:hover{border-color:#fff}
+    .about-exp-item{margin-bottom:25px}
+    .about-exp-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:2px}
+    .about-exp-meta{font-family:'Montserrat',sans-serif;font-size:11px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .about-exp-item p{font-family:'Montserrat',sans-serif;font-size:14px;line-height:1.7;color:#ccc;margin-bottom:6px}
+    .about-skill-group{margin-bottom:18px}
+    .about-skill-cat{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:#aaa;text-transform:uppercase;margin-bottom:6px}
+    .about-skill-group .skills{display:flex;flex-wrap:wrap;gap:6px}
+    .about-skill-group .skills span{padding:4px 12px;border:1px solid #444;font-family:'Montserrat',sans-serif;font-size:11px;color:#ccc;border-radius:3px}
+    .about-cv-text{font-family:'Montserrat',sans-serif;font-size:14px;line-height:1.8;color:#ccc;margin-bottom:25px}
     html[dir="rtl"] .about-name,html[dir="rtl"] .about-bio{text-align:right}
     @media(max-width:932px){
       .site-header{height:auto;padding:19px 5% 0;align-items:center}
@@ -101,17 +116,18 @@
       .hamburger{position:relative;width:24px}
       .hamburger i{display:block;height:2px;width:24px;background:#fff;margin-bottom:4px}
       .hamburger i:last-child{margin-bottom:0}
-      .about-wrap{padding:110px 5% 40px}
+      .about-wrap{padding:30px 5% 40px}
       .about-header{flex-direction:column;align-items:center;text-align:center}
       .about-avatar{width:120px;height:120px;font-size:48px}
       .about-name{font-size:28px}
     }
-    .footer-heading{font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:16px}
+    .footer-heading{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:16px}
     .site-footer{padding:40px 4%;border-top:1px solid #222;text-align:center;font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:13px;color:#666}
     .site-footer a{color:#999;margin:0 12px}
     .site-footer a:hover{color:#fff}
     html[dir="rtl"] .site-footer{direction:ltr}
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -129,7 +145,7 @@
     <div class="page-title"><a href="about.html" class="active" data-i18n="nav.about">About Me</a></div>
   </nav>
   <div class="logo-wrap">
-    <a href="index.html"><span class="logo">M</span></a>
+    <a href="index.html"><span class="logo"><span class="flip-inner" id="logoFlip"><span class="front">M</span><span class="back"><img src="assets/png/logo_zen_zalepik.png" alt="Z"></span></span></span></a>
   </div>
   <div class="pf-nav-social">
     <ul>
@@ -161,23 +177,7 @@
     </div>
   </div>
 
-  <div class="about-section-title" data-i18n="about.skills">Skills &amp; Expertise</div>
-  <div class="about-skills">
-    <span>Branding</span>
-    <span>Typography</span>
-    <span>Editorial Design</span>
-    <span>Packaging</span>
-    <span>Logo Design</span>
-    <span>Visual Identity</span>
-    <span>Exhibition Design</span>
-    <span>Data Visualization</span>
-  </div>
-
-  <div class="about-section-title" data-i18n="about.contact">Contact</div>
-  <ul class="about-contact">
-    <li>Email: <a href="mailto:mzainulmuttaqin@outlook.com">mzainulmuttaqin@outlook.com</a></li>
-    <li>WhatsApp: <a href="https://wa.me/6285183369972" target="_blank">+62 851-8336-9972</a></li>
-  </ul>
+  <div id="aboutContent"></div>
 </div>
 
 <footer class="site-footer">
@@ -185,6 +185,99 @@
   <a href="mailto:mzainulmuttaqin@outlook.com">mzainulmuttaqin@outlook.com</a>
   <a href="https://wa.me/6285183369972" target="_blank">+62 851-8336-9972</a>
 </footer>
+
+<template id="content-en">
+<div class="about-section-title">Professional Summary</div>
+<p class="about-cv-text">Full Stack Programmer and Designer with comprehensive experience in web development, UI/UX design, and IoT technology integration. Passionate about creating clean, functional, and impactful digital solutions that harmonize application code with thoughtful design aesthetics. Continuously exploring emerging technologies to deliver innovative and user-centered products.</p>
+
+<div class="about-section-title">Work Experience</div>
+<div class="about-exp-item"><div class="about-exp-title">Full Stack Developer</div><div class="about-exp-meta">PT Tech Innovations | 2023 – Present</div><p>Developed and maintained responsive web applications using React.js, Node.js, and PostgreSQL. Led migration of legacy systems to modern architecture, improving performance by 40%.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">UI/UX Designer &amp; Frontend Developer</div><div class="about-exp-meta">Digital Creative Agency | 2021 – 2023</div><p>Designed and implemented user interfaces for 15+ client projects. Conducted user research, created wireframes, prototypes, and delivered pixel-perfect responsive designs.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">IoT Solutions Architect</div><div class="about-exp-meta">Smart Living Labs | 2020 – 2021</div><p>Designed end-to-end IoT systems integrating sensors, microcontrollers, and cloud platforms. Built monitoring dashboards and automation workflows for smart home and industrial applications.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Freelance Web Designer</div><div class="about-exp-meta">Self-Employed | 2018 – 2020</div><p>Delivered custom website designs and development for small to medium businesses. Specialized in WordPress customization, e-commerce solutions, and brand identity design.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Junior Frontend Developer</div><div class="about-exp-meta">Startup Hub Indonesia | 2017 – 2018</div><p>Built responsive landing pages and web applications using HTML5, CSS3, JavaScript, and Vue.js. Collaborated closely with design team to ensure visual consistency.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Graphic Design Intern</div><div class="about-exp-meta">Creative Studio 88 | 2016 – 2017</div><p>Created visual assets including logos, brochures, and social media graphics. Assisted in branding projects and learned foundational design principles.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Open Source Contributor</div><div class="about-exp-meta">GitHub Community | 2016 – Present</div><p>Contributed to various open-source JavaScript and CSS frameworks. Maintained personal projects including UI component libraries and developer tools.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Tech Workshop Instructor</div><div class="about-exp-meta">Coding Bootcamp ID | 2019 – 2021</div><p>Taught web development fundamentals (HTML, CSS, JavaScript, React) to 200+ students. Developed curriculum and mentored junior developers entering the tech industry.</p></div>
+
+<div class="about-section-title">Skills &amp; Expertise</div>
+<div class="about-skill-group"><div class="about-skill-cat">Frontend</div><div class="skills"><span>React.js</span><span>Vue.js</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Backend</div><div class="skills"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>MongoDB</span><span>REST API</span><span>GraphQL</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Design</div><div class="skills"><span>UI/UX Design</span><span>Figma</span><span>Adobe XD</span><span>Photoshop</span><span>Illustrator</span><span>Typography</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">IoT &amp; Hardware</div><div class="skills"><span>Arduino</span><span>MQTT</span><span>Sensor Integration</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Tools &amp; Platforms</div><div class="skills"><span>Git</span><span>Docker</span><span>AWS</span><span>Firebase</span><span>Vercel</span><span>Netlify</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Mobile &amp; Cross-Platform</div><div class="skills"><span>React Native</span><span>Flutter</span><span>Responsive Design</span><span>PWA</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Methodologies</div><div class="skills"><span>Agile/Scrum</span><span>CI/CD</span><span>Test-Driven Dev</span><span>SEO</span><span>Accessibility</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Soft Skills</div><div class="skills"><span>Team Leadership</span><span>Problem Solving</span><span>Communication</span><span>Time Management</span><span>Adaptability</span></div></div>
+
+<div class="about-section-title">Education</div>
+<p class="about-cv-text">Bachelor of Computer Science – Universitas Gadjah Mada (2013 – 2017)<br>Major in Informatics, minor in Visual Design. Graduated with honors. Thesis on interactive data visualization for IoT sensor networks.</p>
+
+<div class="about-section-title">Additional Profile</div>
+<p class="about-cv-text">Fluent in English and Indonesian (native). Active member of local tech communities and design meetups. Enjoy mentoring junior developers, contributing to open-source projects, and exploring the intersection of code and creative expression. Continuously learning about AI-assisted design tools, WebGL, and embedded systems.</p>
+</template>
+
+<template id="content-id">
+<div class="about-section-title">Ringkasan Profesional</div>
+<p class="about-cv-text">Full Stack Programmer dan Desainer dengan pengalaman komprehensif dalam pengembangan web, desain UI/UX, dan integrasi teknologi IoT. Bersemangat menciptakan solusi digital yang bersih, fungsional, dan berdampak positif yang mengharmoniskan kode aplikasi dengan estetika desain yang matang. Terus mengeksplorasi teknologi baru untuk menghadirkan produk yang inovatif dan berpusat pada pengguna.</p>
+
+<div class="about-section-title">Pengalaman Kerja</div>
+<div class="about-exp-item"><div class="about-exp-title">Full Stack Developer</div><div class="about-exp-meta">PT Tech Innovations | 2023 – Sekarang</div><p>Mengembangkan dan memelihara aplikasi web responsif menggunakan React.js, Node.js, dan PostgreSQL. Memimpin migrasi sistem lama ke arsitektur modern, meningkatkan performa sebesar 40%.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">UI/UX Designer &amp; Frontend Developer</div><div class="about-exp-meta">Digital Creative Agency | 2021 – 2023</div><p>Merancang dan mengimplementasikan antarmuka pengguna untuk lebih dari 15 proyek klien. Melakukan riset pengguna, membuat wireframe, prototipe, dan mengirimkan desain responsif presisi piksel.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">IoT Solutions Architect</div><div class="about-exp-meta">Smart Living Labs | 2020 – 2021</div><p>Merancang sistem IoT ujung-ke-ujung yang mengintegrasikan sensor, mikrokontroler, dan platform cloud. Membangun dashboard monitoring dan alur kerja otomatisasi untuk aplikasi rumah pintar dan industri.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Freelance Web Designer</div><div class="about-exp-meta">Wiraswasta | 2018 – 2020</div><p>Memberikan layanan desain dan pengembangan website kustom untuk usaha kecil dan menengah. Spesialisasi dalam kustomisasi WordPress, solusi e-commerce, dan desain identitas merek.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Junior Frontend Developer</div><div class="about-exp-meta">Startup Hub Indonesia | 2017 – 2018</div><p>Membangun landing page responsif dan aplikasi web menggunakan HTML5, CSS3, JavaScript, dan Vue.js. Berkolaborasi erat dengan tim desain untuk memastikan konsistensi visual.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Graphic Design Intern</div><div class="about-exp-meta">Creative Studio 88 | 2016 – 2017</div><p>Membuat aset visual termasuk logo, brosur, dan grafis media sosial. Membantu proyek branding dan mempelajari prinsip-prinsip desain fundamental.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Open Source Contributor</div><div class="about-exp-meta">Komunitas GitHub | 2016 – Sekarang</div><p>Berkontribusi pada berbagai framework JavaScript dan CSS sumber terbuka. Memelihara proyek pribadi termasuk pustaka komponen UI dan alat pengembang.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">Tech Workshop Instructor</div><div class="about-exp-meta">Coding Bootcamp ID | 2019 – 2021</div><p>Mengajar dasar-dasar pengembangan web (HTML, CSS, JavaScript, React) kepada 200+ siswa. Mengembangkan kurikulum dan membimbing developer junior yang memasuki industri teknologi.</p></div>
+
+<div class="about-section-title">Keahlian</div>
+<div class="about-skill-group"><div class="about-skill-cat">Frontend</div><div class="skills"><span>React.js</span><span>Vue.js</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Backend</div><div class="skills"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>MongoDB</span><span>REST API</span><span>GraphQL</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Desain</div><div class="skills"><span>UI/UX Design</span><span>Figma</span><span>Adobe XD</span><span>Photoshop</span><span>Illustrator</span><span>Tipografi</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">IoT &amp; Perangkat Keras</div><div class="skills"><span>Arduino</span><span>MQTT</span><span>Integrasi Sensor</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Alat &amp; Platform</div><div class="skills"><span>Git</span><span>Docker</span><span>AWS</span><span>Firebase</span><span>Vercel</span><span>Netlify</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Mobile &amp; Lintas Platform</div><div class="skills"><span>React Native</span><span>Flutter</span><span>Desain Responsif</span><span>PWA</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Metodologi</div><div class="skills"><span>Agile/Scrum</span><span>CI/CD</span><span>Test-Driven Dev</span><span>SEO</span><span>Aksesibilitas</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">Soft Skills</div><div class="skills"><span>Kepemimpinan Tim</span><span>Pemecahan Masalah</span><span>Komunikasi</span><span>Manajemen Waktu</span><span>Adaptabilitas</span></div></div>
+
+<div class="about-section-title">Pendidikan</div>
+<p class="about-cv-text">Sarjana Ilmu Komputer – Universitas Gadjah Mada (2013 – 2017)<br>Jurusan Informatika, minor Desain Visual. Lulus dengan pujian. Skripsi tentang visualisasi data interaktif untuk jaringan sensor IoT.</p>
+
+<div class="about-section-title">Profil Tambahan</div>
+<p class="about-cv-text">Fasih berbahasa Inggris dan Indonesia (asli). Anggota aktif komunitas teknologi lokal dan pertemuan desain. Senang membimbing developer junior, berkontribusi pada proyek sumber terbuka, dan mengeksplorasi persimpangan antara kode dan ekspresi kreatif. Terus belajar tentang alat desain berbasis AI, WebGL, dan sistem tertanam.</p>
+</template>
+
+<template id="content-ar">
+<div class="about-section-title">الملخص المهني</div>
+<p class="about-cv-text">مبرمج ومصمم شامل مع خبرة شاملة في تطوير الويب وتصميم واجهات المستخدم وتكامل تقنية إنترنت الأشياء. شغوف بإنشاء حلول رقمية نظيفة ووظيفية ومؤثرة تنسجم مع كود التطبيق وجماليات التصميم المدروسة. يستكشف باستمرار التقنيات الناشئة لتقديم منتجات مبتكرة ومركزة على المستخدم.</p>
+
+<div class="about-section-title">الخبرة العملية</div>
+<div class="about-exp-item"><div class="about-exp-title">مطور كامل</div><div class="about-exp-meta">PT Tech Innovations | 2023 – حتى الآن</div><p>تطوير وصيانة تطبيقات ويب تفاعلية باستخدام React.js و Node.js و PostgreSQL. قيادة ترحيل الأنظمة القديمة إلى بنية حديثة مع تحسين الأداء بنسبة 40%.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">مصمم واجهات ومطور واجهات أمامية</div><div class="about-exp-meta">وكالة إبداعية رقمية | 2021 – 2023</div><p>تصميم وتنفيذ واجهات المستخدم لأكثر من 15 مشروع عميل. إجراء أبحاث المستخدمين وإنشاء إطارات سلكية ونماذج أولية وتقديم تصاميم متجاوبة دقيقة.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">مهندس حلول إنترنت الأشياء</div><div class="about-exp-meta">Smart Living Labs | 2020 – 2021</div><p>تصميم أنظمة إنترنت أشياء متكاملة وشاملة تجمع بين أجهزة الاستشعار والمتحكمات الدقيقة والمنصات السحابية. بناء لوحات مراقبة وسير عمل أتمتة للمنازل الذكية والتطبيقات الصناعية.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">مصمم ويب حر</div><div class="about-exp-meta">عمل حر | 2018 – 2020</div><p>تقديم تصاميم وتطوير مواقع ويب مخصصة للشركات الصغيرة والمتوسطة. تخصص في تخصيص ووردبريس وحلول التجارة الإلكترونية وتصميم هوية العلامة التجارية.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">مطور واجهات أمامية مبتدئ</div><div class="about-exp-meta">Startup Hub Indonesia | 2017 – 2018</div><p>بناء صفحات هبوط وتطبيقات ويب متجاوبة باستخدام HTML5 و CSS3 و JavaScript و Vue.js. التعاون الوثيق مع فريق التصميم لضمان الاتساق البصري.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">متدرب تصميم جرافيك</div><div class="about-exp-meta">Creative Studio 88 | 2016 – 2017</div><p>إنشاء أصول بصرية تشمل الشعارات والنشرات ورسومات وسائل التواصل الاجتماعي. المساعدة في مشاريع العلامات التجارية وتعلم مبادئ التصميم الأساسية.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">مساهم في المصادر المفتوحة</div><div class="about-exp-meta">مجتمع GitHub | 2016 – حتى الآن</div><p>المساهمة في مختلف أطر عمل JavaScript و CSS مفتوحة المصدر. صيانة مشاريع شخصية تشمل مكتبات مكونات واجهة المستخدم وأدوات المطورين.</p></div>
+<div class="about-exp-item"><div class="about-exp-title">مدرب ورشة تقنية</div><div class="about-exp-meta">Coding Bootcamp ID | 2019 – 2021</div><p>تدريس أساسيات تطوير الويب (HTML و CSS و JavaScript و React) لأكثر من 200 طالب. تطوير المناهج وتوجيه المطورين المبتدئين لدخول صناعة التقنية.</p></div>
+
+<div class="about-section-title">المهارات والخبرة</div>
+<div class="about-skill-group"><div class="about-skill-cat">الواجهات الأمامية</div><div class="skills"><span>React.js</span><span>Vue.js</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">الخلفية</div><div class="skills"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>MongoDB</span><span>REST API</span><span>GraphQL</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">التصميم</div><div class="skills"><span>UI/UX</span><span>Figma</span><span>Adobe XD</span><span>Photoshop</span><span>Illustrator</span><span>الطباعة</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">إنترنت الأشياء</div><div class="skills"><span>Arduino</span><span>MQTT</span><span>تكامل الحساسات</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">الأدوات والمنصات</div><div class="skills"><span>Git</span><span>Docker</span><span>AWS</span><span>Firebase</span><span>Vercel</span><span>Netlify</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">الجوال ومتعدد المنصات</div><div class="skills"><span>React Native</span><span>Flutter</span><span>تصميم متجاوب</span><span>PWA</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">المنهجيات</div><div class="skills"><span>Agile/Scrum</span><span>CI/CD</span><span>تطوير موجه بالاختبارات</span><span>SEO</span><span>إمكانية الوصول</span></div></div>
+<div class="about-skill-group"><div class="about-skill-cat">المهارات الشخصية</div><div class="skills"><span>قيادة الفريق</span><span>حل المشكلات</span><span>التواصل</span><span>إدارة الوقت</span><span>التكيف</span></div></div>
+
+<div class="about-section-title">التعليم</div>
+<p class="about-cv-text">بكالوريوس علوم الحاسوب – جامعة جادجاه مادا (2013 – 2017)<br>تخصص في المعلوماتية، فرعي التصميم البصري. تخرج بمرتبة الشرف. أطروحة حول التصور التفاعلي للبيانات لشبكات استشعار إنترنت الأشياء.</p>
+
+<div class="about-section-title">ملف إضافي</div>
+<p class="about-cv-text">يتقن الإنجليزية والإندونيسية (اللغة الأم). عضو نشط في المجتمعات التقنية المحلية ولقاءات التصميم. يستمتع بتوجيه المطورين المبتدئين والمساهمة في مشاريع المصادر المفتوحة واستكشاف التقاطع بين الكود والتعبير الإبداعي. يواصل التعلم حول أدوات التصميم المدعومة بالذكاء الاصطناعي و WebGL والأنظمة المدمجة.</p>
+</template>
 
 <script>
 (function(){
@@ -204,6 +297,8 @@
     document.querySelectorAll('[data-i18n]').forEach(function(el){var key=el.getAttribute('data-i18n');if(t[lang]&&t[lang][key])el.innerHTML=t[lang][key]});
     document.querySelectorAll('.lang-select-dropdown div').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-lang')===lang)});
     var cur=document.querySelector('.lang-select-current');if(cur)cur.textContent=t[lang]['lang.'+lang]||lang.toUpperCase();
+    var tp=document.getElementById('content-'+lang);var ac=document.getElementById('aboutContent');
+    if(tp&&ac)ac.innerHTML=tp.innerHTML;
   }
 
   getLang().then(function(saved){
@@ -214,6 +309,7 @@
   document.querySelector('.lang-select').addEventListener('click',function(e){e.stopPropagation();document.querySelector('.lang-select-dropdown').classList.toggle('open')});
   document.querySelectorAll('.lang-select-dropdown div').forEach(function(el){el.addEventListener('click',function(e){e.stopPropagation();var lang=this.getAttribute('data-lang');document.querySelector('.lang-select-dropdown').classList.remove('open');applyLang(lang);setLang(lang)})});
   document.addEventListener('click',function(){var dd=document.querySelector('.lang-select-dropdown');if(dd)dd.classList.remove('open')});
+  var _lf=document.getElementById('logoFlip');if(_lf)setInterval(function(){_lf.classList.toggle('flip')},3000);
 })();
 </script>
 

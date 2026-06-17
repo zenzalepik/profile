@@ -73,7 +73,13 @@
     }
 
     .logo-wrap{flex:1;max-width:100%;margin:0 auto;width:40.5%;text-align:center}
-    .logo{display:inline-block;width:48px;height:48px;border-radius:50%;background:#fff;color:#000;font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;line-height:48px;text-align:center;text-transform:uppercase;vertical-align:top}
+    .logo{display:inline-block;width:48px;height:48px;border-radius:50%;vertical-align:top;perspective:600px}
+    .logo .flip-inner{position:relative;width:48px;height:48px;transition:transform 0.6s ease;-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+    .logo .flip-inner.flip{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+    .logo .front,.logo .back{position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+    .logo .back{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+    .logo .front{background:#fff;color:#000;font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:700}
+    .logo .back img{width:48px;height:48px;display:block;border-radius:50%}
     .pf-nav-social{text-align:right;width:29.5%;display:flex;align-items:center;justify-content:flex-end;gap:0}
     .pf-nav-social li{display:inline-block;padding:0 0 0 12px}
     .pf-nav-social a svg{fill:#fff;height:24px;width:24px;vertical-align:middle}
@@ -107,12 +113,12 @@
     }
     .masthead-text{width:100%}
     .masthead h1{
-      font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;
+      font-family:'Syne',sans-serif;
       font-size:40px;font-weight:700;font-style:normal;line-height:48px;
       color:#fff;margin-top:88px;margin-bottom:19px;text-align:left;width:100%;word-wrap:break-word
     }
     .masthead p{
-      font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;
+      font-family:'Syne',sans-serif;
       font-size:12px;font-weight:400;font-style:normal;line-height:22px;
       color:#fff;margin:0;text-align:left;text-transform:none;width:100%;word-wrap:break-word
     }
@@ -178,13 +184,13 @@
       width:100%;padding:0 8%;overflow:hidden
     }
     .project-cover .title{
-      font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;
+      font-family:'Syne',sans-serif;
       font-size:20px;font-weight:700;font-style:normal;line-height:24px;
       color:#fff;text-align:center;text-transform:none;
       margin:0 auto;padding:0 0 3px;width:100%;clear:both
     }
     .project-cover .description{
-      font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;
+      font-family:'Montserrat',sans-serif;
       font-size:12px;font-weight:400;font-style:normal;line-height:20px;
       color:#fff;text-align:center;text-transform:none;
       margin:0 auto;padding:12px 0 0;width:100%;clear:both;
@@ -216,12 +222,13 @@
       .project-cover .title{font-size:14px;line-height:17px;padding-bottom:4px}
       .project-cover .description{font-size:12px;line-height:20px;padding-top:10px}
     }
-    .footer-heading{font-family:'adobe-garamond-pro',Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:16px}
+    .footer-heading{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:#fff;margin-bottom:16px}
     .site-footer{padding:40px 4%;border-top:1px solid #222;text-align:center;font-family:'brandon-grotesque','Helvetica Neue',Arial,sans-serif;font-size:13px;color:#666}
     .site-footer a{color:#999;margin:0 12px}
     .site-footer a:hover{color:#fff}
     html[dir="rtl"] .site-footer{direction:ltr}
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -240,7 +247,7 @@
     <div class="page-title"><a href="about.html" data-i18n="nav.about">About Me</a></div>
   </nav>
   <div class="logo-wrap">
-    <a href="index.html"><span class="logo">M</span></a>
+    <a href="index.html"><span class="logo"><span class="flip-inner" id="logoFlip"><span class="front">M</span><span class="back"><img src="assets/png/logo_zen_zalepik.png" alt="Z"></span></span></span></a>
   </div>
   <div class="pf-nav-social">
     <ul>
@@ -305,30 +312,7 @@
 
 <script>
 (function(){
-  var projects=[
-    {id:'biedermeier',title:'BIEDERMEIER LIFESTYLES – HUNGARIAN NATIONAL GALLERY',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/07be574f-c1e4-4e36-b514-ea2afa8d0393_car_202x158.jpg?h=319a65bb92ca3daba19d4f366eb7a61e',alt:'Biedermeier Lifestyles'},
-    {id:'like-you-me',title:'LIKE YOU & ME',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/4c8044de-d7d6-4642-b650-65b5100839a3_car_202x158.png?h=de4be1a505569881e72d83c787b9b140',alt:'Like You & Me',description:'LIKE YOU & ME – Young Hungarian Photography exhibition.'},
-    {id:'mome-diploma-2022',title:'MOME DIPLOMA 2022',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/de80e9fa-abfc-4107-aa73-d128e162723a_car_202x158.jpg?h=b0cc06fc3a708f2b144bcb4b7e821b7c',alt:'MOME Diploma 2022',description:'Visual Identity for MOME Graduations show 2022.'},
-    {id:'flow',title:'FLOW',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/f1927b35-73e0-44bd-96e2-e295ff03c29c_car_202x158.jpg?h=fa21ec0bad2c1a86fd3dc62b6c39195f',alt:'Flow'},
-    {id:'budapest-design-week',title:'BUDAPEST DESIGN WEEK',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/067d50a9-2e38-421c-b307-2c853a8aac3a_car_202x158.gif?h=61ca663fd6bc7ffd0b72e94c18dd77c7',alt:'Budapest Design Week',description:'Branding for Budapest Design Week.'},
-    {id:'dhirty',title:'DHIRTY',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/30fc2979-4a50-4780-8f67-572911f67483_car_202x158.jpg?h=9ef56daca736ac23d9cc9dc411770998',alt:'Dhirty'},
-    {id:'mome-2122',title:'MOME 21/22',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/f85c9849-9854-432b-a7a8-7d7d0cfe4257_car_202x158.png?h=cb8665d5389431294966474129939885',alt:'MOME 21/22'},
-    {id:'superjuice',title:'SUPERJUICE',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/ccba2a18-eddb-44fd-8bb2-aed9f767b898_car_202x158.jpg?h=df7340ba8031fe105c9636fdf42c50c9',alt:'Superjuice',description:'Branding and packaging design for Superjuice.'},
-    {id:'tactiles',title:'tacTiles',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/5fe2ffef-6d66-44db-a491-3886d7c880aa_car_202x158.jpg?h=34d01d3a3ccd43e3631606e81d32df33',alt:'tacTiles',description:'MA Graduation project – tactile typography exploration.'},
-    {id:'armel-opera-festival',title:'ARMEL OPERA FESTIVAL',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/6002dec4-c8e9-4f83-960d-d44d7a01d691_car_202x158.jpg?h=06debd00f3f40cf2be15c8a99c9ffd4b',alt:'Armel Opera Festival',description:'Editorial design for Armel Opera Festival.'},
-    {id:'knowledge-in-motion',title:'KNOWLEDGE IN MOTION',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/2dd83b40-625d-42c3-8c5f-3b3a32afe377_car_202x158.jpg?h=520cfd7e205999c19377d7aac2c1b31a',alt:'Knowledge in Motion'},
-    {id:'gaia-display',title:'Gaia Display',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/4a3b80d8-e5a2-4c05-b21b-258c5aa64245_car_202x158.jpg?h=f816ad9f2b9a87c0e23ac95f465fbdae',alt:'Gaia Display',description:'A custom display typeface project.'},
-    {id:'logos',title:'LOGOS AND MARKS',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/0f65e0ba-6609-4d76-9ff9-e9ff2ea52794_rwc_173x0x3172x2480x3172.jpg?h=e5677d302af5d55991315476f249b8b2',alt:'Logos and Marks',description:'A collection of logo and mark designs.'},
-    {id:'mikrokosmos',title:'MIKROKOSMOS',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/03a3f915-65ea-4f1f-8539-a0b8512f6775_car_202x158.jpg?h=70cf8403a8dd5fc0fb830bd37b322355',alt:'Mikrokosmos',description:'Experimental editorial design project.'},
-    {id:'zita-zsarnoczay',title:'ZITA ZSARNOCZAY',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/d4e7b373-34d8-404b-8b2d-42630e271eb5_car_202x158.jpg?h=08bb7590c9e7c0f0bf78ab157382370c',alt:'Zita Zsarnoczay',description:'Editorial design portfolio for Zita Zsarnoczay.'},
-    {id:'dose',title:'DOSE',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/127f5393-6bcf-4749-8821-880e8386cd8b_rwc_307x130x1301x1017x1301.jpg?h=d3b36c9062a05753bcf4420aea36bdec',alt:'Dose',description:'Branding and packaging design for Dose.'},
-    {id:'moov',title:'MOOV',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/6341583b-c849-41b4-bcb4-bf86b4d7f32e_car_202x158.jpg?h=f88dbd1e0b0b5d3c6427b0df4dddbe09',alt:'Moov',description:'Data visualisation design project.'},
-    {id:'dcs-conference',title:'DESIGN CULTURE AND SOMAESTHETICS CONFERENCE BUDAPEST',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/42cb26ef-6093-46a0-89c7-ac7a20a1d296_car_202x158.gif?h=6f589a10b66cfa0b2c7668d74346433d',alt:'DCS Conference',description:'Conference visual identity and materials.'},
-    {id:'thesis',title:'THESIS',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/be5f25da-30d8-4403-9507-8d4dfdc40179_car_202x158.jpg?h=25fe07c9668689c1aa0e38181497a4c5',alt:'Thesis',description:'Editorial design for a thesis publication.'},
-    {id:'moholy',title:'MOHOLY',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/f16400f5-b7da-4dc1-8e8f-aa286e175316_rwc_0x104x1920x1501x1920.png?h=e26800ebe37c780b242888fa9a3d6bda',alt:'Moholy',description:'Experimental typography project inspired by Moholy-Nagy.'},
-    {id:'chair-transformation',title:'CHAIR TRANSFORMATION',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/98a63d40-0d45-4ff0-a3a5-e905648a3d00_car_202x158.jpg?h=d2d80a3c70e60408a964001fc0e88a5c',alt:'Chair Transformation',description:'Exhibition design project exploring chair transformation.'},
-    {id:'florian',title:'FLORIAN',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/d75e48bd-cada-42a9-9882-70a0c4d6e95f_car_202x158.jpg?h=f379a1df9de8813b479e7f4182b968dc',alt:'Florian',description:'Branding and packaging design for Florian.'}
-  ],currentLang='en';
+  var projects=[{id:'macbook-air',title:'MacBook Air M5',thumbnail:'https://www.apple.com/v/macbook-air/z/images/overview/hero/hero_static__c9sislzzicq6_large.png',alt:'MacBook Air M5','description':'Microsite peluncuran MacBook Air dengan chip M5.'},{id:'biedermeier',title:'BIEDERMEIER LIFESTYLES – HUNGARIAN NATIONAL GALLERY',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/07be574f-c1e4-4e36-b514-ea2afa8d0393_car_202x158.jpg?h=319a65bb92ca3daba19d4f366eb7a61e',alt:'Biedermeier Lifestyles','description':'Exhibition visual identity for the Hungarian National Gallery\'s Biedermeier collection.'},{id:'like-you-me',title:'LIKE YOU & ME',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/4c8044de-d7d6-4642-b650-65b5100839a3_car_202x158.png?h=de4be1a505569881e72d83c787b9b140',alt:'Like You & Me','description':'LIKE YOU & ME – Young Hungarian Photography exhibition.'},{id:'mome-diploma-2022',title:'MOME DIPLOMA 2022',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/de80e9fa-abfc-4107-aa73-d128e162723a_car_202x158.jpg?h=b0cc06fc3a708f2b144bcb4b7e821b7c',alt:'MOME Diploma 2022','description':'Visual Identity for MOME Graduations show 2022.'},{id:'flow',title:'FLOW',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/f1927b35-73e0-44bd-96e2-e295ff03c29c_car_202x158.jpg?h=fa21ec0bad2c1a86fd3dc62b6c39195f',alt:'Flow','description':'A visual exploration of movement and fluidity in design.'},{id:'budapest-design-week',title:'BUDAPEST DESIGN WEEK',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/067d50a9-2e38-421c-b307-2c853a8aac3a_car_202x158.gif?h=61ca663fd6bc7ffd0b72e94c18dd77c7',alt:'Budapest Design Week','description':'Branding for Budapest Design Week.'},{id:'dhirty',title:'DHIRTY',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/30fc2979-4a50-4780-8f67-572911f67483_car_202x158.jpg?h=9ef56daca736ac23d9cc9dc411770998',alt:'Dhirty','description':'Brand identity and packaging for Dhirty.'},{id:'mome-2122',title:'MOME 21/22',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/f85c9849-9854-432b-a7a8-7d7d0cfe4257_car_202x158.png?h=cb8665d5389431294966474129939885',alt:'MOME 21/22','description':'Academic year visual identity for MOME.'},{id:'superjuice',title:'SUPERJUICE',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/ccba2a18-eddb-44fd-8bb2-aed9f767b898_car_202x158.jpg?h=df7340ba8031fe105c9636fdf42c50c9',alt:'Superjuice','description':'Branding and packaging design for Superjuice.'},{id:'tactiles',title:'tacTiles',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/5fe2ffef-6d66-44db-a491-3886d7c880aa_car_202x158.jpg?h=34d01d3a3ccd43e3631606e81d32df33',alt:'tacTiles','description':'MA Graduation project – tactile typography exploration.'},{id:'armel-opera-festival',title:'ARMEL OPERA FESTIVAL',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/6002dec4-c8e9-4f83-960d-d44d7a01d691_car_202x158.jpg?h=06debd00f3f40cf2be15c8a99c9ffd4b',alt:'Armel Opera Festival','description':'Editorial design for Armel Opera Festival.'},{id:'knowledge-in-motion',title:'KNOWLEDGE IN MOTION',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/2dd83b40-625d-42c3-8c5f-3b3a32afe377_car_202x158.jpg?h=520cfd7e205999c19377d7aac2c1b31a',alt:'Knowledge in Motion','description':'Visual identity for a knowledge-sharing platform.'},{id:'gaia-display',title:'Gaia Display',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/4a3b80d8-e5a2-4c05-b21b-258c5aa64245_car_202x158.jpg?h=f816ad9f2b9a87c0e23ac95f465fbdae',alt:'Gaia Display','description':'A custom display typeface project.'},{id:'logos',title:'LOGOS AND MARKS',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/0f65e0ba-6609-4d76-9ff9-e9ff2ea52794_rwc_173x0x3172x2480x3172.jpg?h=e5677d302af5d55991315476f249b8b2',alt:'Logos and Marks','description':'A collection of logo and mark designs.'},{id:'mikrokosmos',title:'MIKROKOSMOS',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/03a3f915-65ea-4f1f-8539-a0b8512f6775_car_202x158.jpg?h=70cf8403a8dd5fc0fb830bd37b322355',alt:'Mikrokosmos','description':'Experimental editorial design project.'},{id:'zita-zsarnoczay',title:'ZITA ZSARNOCZAY',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/d4e7b373-34d8-404b-8b2d-42630e271eb5_car_202x158.jpg?h=08bb7590c9e7c0f0bf78ab157382370c',alt:'Zita Zsarnoczay','description':'Editorial design portfolio for Zita Zsarnoczay.'},{id:'dose',title:'DOSE',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/127f5393-6bcf-4749-8821-880e8386cd8b_rwc_307x130x1301x1017x1301.jpg?h=d3b36c9062a05753bcf4420aea36bdec',alt:'Dose','description':'Branding and packaging design for Dose.'},{id:'moov',title:'MOOV',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/6341583b-c849-41b4-bcb4-bf86b4d7f32e_car_202x158.jpg?h=f88dbd1e0b0b5d3c6427b0df4dddbe09',alt:'Moov','description':'Data visualisation design project.'},{id:'dcs-conference',title:'DESIGN CULTURE AND SOMAESTHETICS CONFERENCE BUDAPEST',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/42cb26ef-6093-46a0-89c7-ac7a20a1d296_car_202x158.gif?h=6f589a10b66cfa0b2c7668d74346433d',alt:'DCS Conference','description':'Conference visual identity and materials.'},{id:'thesis',title:'THESIS',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/be5f25da-30d8-4403-9507-8d4dfdc40179_car_202x158.jpg?h=25fe07c9668689c1aa0e38181497a4c5',alt:'Thesis','description':'Editorial design for a thesis publication.'},{id:'moholy',title:'MOHOLY',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/f16400f5-b7da-4dc1-8e8f-aa286e175316_rwc_0x104x1920x1501x1920.png?h=e26800ebe37c780b242888fa9a3d6bda',alt:'Moholy','description':'Experimental typography project inspired by Moholy-Nagy.'},{id:'chair-transformation',title:'CHAIR TRANSFORMATION',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/98a63d40-0d45-4ff0-a3a5-e905648a3d00_car_202x158.jpg?h=d2d80a3c70e60408a964001fc0e88a5c',alt:'Chair Transformation','description':'Exhibition design project exploring chair transformation.'},{id:'florian',title:'FLORIAN',thumbnail:'https://cdn.myportfolio.com/793e6874-b9e2-46f3-b2fd-d09cce63cfc3/d75e48bd-cada-42a9-9882-70a0c4d6e95f_car_202x158.jpg?h=f379a1df9de8813b479e7f4182b968dc',alt:'Florian','description':'Branding and packaging design for Florian.'}],currentLang='en';
 
   const DB_NAME='norakaszanyi_settings',STORE_NAME='settings',KEY_LANG='language';
   function openDB(){return new Promise(function(r,e){var req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=function(ev){var db=ev.target.result;if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME)};req.onsuccess=function(ev){r(ev.target.result)};req.onerror=function(ev){e(ev.target.error)}})}
@@ -379,6 +363,7 @@
   document.querySelectorAll('.lang-select-dropdown div').forEach(function(el){el.addEventListener('click',function(e){e.stopPropagation();var lang=this.getAttribute('data-lang');document.querySelector('.lang-select-dropdown').classList.remove('open');applyLang(lang);setLang(lang)})});
   document.addEventListener('click',function(){var dd=document.querySelector('.lang-select-dropdown');if(dd)dd.classList.remove('open')});
   document.querySelector('.masthead-arrow-container').addEventListener('click',function(){document.querySelector('.masthead-placeholder').scrollIntoView({behavior:'smooth'})});
+  var _lf=document.getElementById('logoFlip');if(_lf)setInterval(function(){_lf.classList.toggle('flip')},3000);
 })();
 </script>
 
